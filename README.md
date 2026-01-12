@@ -15,10 +15,10 @@ A prototype web application for student wellbeing support with AI chat, stress c
 ### Prerequisites
 
 - Node.js 18+ 
-- PostgreSQL database
+- PostgreSQL database (or use a free service like [Supabase](https://supabase.com) or [Neon](https://neon.tech))
 - OpenAI API key (for chat functionality)
 
-### Installation
+### Local Development
 
 1. **Clone the repository**
    ```bash
@@ -39,7 +39,6 @@ A prototype web application for student wellbeing support with AI chat, stress c
    Edit `.env` and add:
    - `DATABASE_URL`: Your PostgreSQL connection string
    - `OPENAI_API_KEY`: Your OpenAI API key
-   - `NEXTAUTH_SECRET`: Any random string (not used in prototype but needed for build)
 
 4. **Set up the database**
    ```bash
@@ -53,13 +52,46 @@ A prototype web application for student wellbeing support with AI chat, stress c
    npm run db:seed
    ```
 
-5. **Run development server**
+3. **Run development server**
    ```bash
    npm run dev
    ```
 
-6. **Open your browser**
+4. **Open your browser**
    Navigate to `http://localhost:3000`
+
+**Note:** No database or API keys needed for local development! The app uses localStorage and mock responses.
+
+## 🌐 Deployment
+
+### Deploy to GitHub Pages (Static Version - Recommended)
+
+This app is configured for **static export** and works perfectly on GitHub Pages!
+
+**Quick Steps:**
+1. Push your code to GitHub
+2. Go to repository Settings → Pages
+3. Select "GitHub Actions" as source
+4. The workflow will automatically build and deploy!
+
+Your site will be live at: `https://yourusername.github.io/repository-name/`
+
+**Note:** This static version uses localStorage (browser storage) for data and mock AI responses. No database or API keys needed!
+
+See [DEPLOY.md](./DEPLOY.md) for detailed instructions.
+
+### Alternative: Deploy to Vercel (Full Version with Database)
+
+If you want the full version with real database and OpenAI:
+
+1. Go to [vercel.com](https://vercel.com) and sign in with GitHub
+2. Import your repository
+3. Add environment variables:
+   - `DATABASE_URL`: Your PostgreSQL connection string
+   - `OPENAI_API_KEY`: Your OpenAI API key
+4. Deploy!
+
+**Note:** The GitHub Pages version is fully functional as a prototype - all features work with client-side storage!
 
 ## 👤 Using the Prototype
 
@@ -112,25 +144,23 @@ mindpeace/
 
 ### Tech Stack
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 14 (App Router) - Static Export
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **Database**: PostgreSQL with Prisma ORM
-- **AI**: OpenAI GPT-3.5-turbo
+- **Storage**: Browser localStorage (client-side)
+- **AI**: Mock responses (client-side simulation)
 - **UI Components**: Radix UI + custom components
 
 ## 📝 Important Notes
 
-### Prototype Limitations
+### Static Deployment Features
 
-- **No Real Authentication**: Uses mock users stored in localStorage
-- **No SSO Integration**: Authentication is simulated
-- **Local Storage Based**: User selection persists in browser only
-- **Development Focus**: Not production-ready (missing error boundaries, comprehensive error handling, etc.)
-
-### API Authentication
-
-API routes expect a `x-user-id` header with the mock user ID. This is automatically handled by client-side code using `lib/api-client.ts`.
+- **No Database Required**: Uses browser localStorage for data storage
+- **No API Keys Needed**: Mock AI responses (no OpenAI API required)
+- **Fully Static**: Can be deployed to GitHub Pages or any static host
+- **Client-Side Only**: All functionality works without a server
+- **Mock Authentication**: Uses localStorage-based mock users
+- **Data Persistence**: Data persists in browser (per device/browser)
 
 ## 🐳 Docker Deployment (Optional)
 
